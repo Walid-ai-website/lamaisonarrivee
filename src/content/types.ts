@@ -6,6 +6,6 @@ export type Content = {
   nav: { services: string; contact: string; switchLabel: string; switchHref: string };
   hero: { line: string };
   services: { title: string; items: string[] };
-  contact: { title: string; details: { label: string; value: string }[] };
+  contact: { title: string; details: { label: string; value: string; href: string }[] };
   footer: string;
 };

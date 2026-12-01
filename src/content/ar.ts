@@ -17,9 +17,8 @@ const ar: Content = {
   },
   contact: {
     title: "أخبرونا بموعدكم",
-    // TODO: placeholder, replace with the real WhatsApp number
     details: [
-      { label: "واتساب", value: "+966 5X XXX XXXX" },
+      { label: "واتساب", value: "053 000 92 93", href: "https://wa.me/966530009293" },
     ],
   },
   footer: "© 2026 لا ميزون أريفيه",

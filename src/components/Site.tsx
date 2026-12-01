@@ -51,7 +51,9 @@ export default function Site({ t }: { t: Content }) {
               <div key={d.label}>
                 <dt className="mb-1 text-[15px] text-[var(--quiet)]">{d.label}</dt>
                 <dd className="text-[17px]" style={{ fontFamily: "var(--font-jost), sans-serif" }}>
-                  <span dir="ltr">{d.value}</span>
+                  <a href={d.href} dir="ltr" target="_blank" rel="noopener">
+                    {d.value}
+                  </a>
                 </dd>
               </div>
             ))}
