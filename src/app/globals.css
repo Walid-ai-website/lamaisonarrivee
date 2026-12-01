@@ -3,9 +3,11 @@
 :root {
   --ink: #1c1c1e;
   --quiet: #6b6b6e;
-  --hair: #e4e4e4;
+  --gold: #a5834a;
+  --gold-text: #83652f;
   --display: var(--font-cormorant), serif;
   --text: var(--font-jost), sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
 }
 
@@ -23,31 +25,125 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-a { text-underline-offset: 0.4em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-line: underline; }
-a:focus-visible { outline: 1px solid var(--ink); outline-offset: 6px; }
+a:focus-visible { outline: 1px solid var(--gold-text); outline-offset: 8px; }
+::selection { background: #efe4cd; }
 
-.display { font-family: var(--display); font-weight: 400; line-height: 1.2; text-wrap: balance; }
-html[lang="ar"] .display { line-height: 1.6; }
+.display { font-family: var(--display); font-weight: 400; line-height: 1.05; }
+html[lang="ar"] .display { line-height: 1.5; }
 
 /* The language switch is written in the other page's script. */
 .other-script { font-family: var(--font-plex-arabic), sans-serif; }
 html[lang="ar"] .other-script { font-family: var(--font-jost), sans-serif; }
 
-/* The oval frame from the logo: two lines that draw themselves once. */
-.oval ellipse {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.8;
+#site { position: relative; overflow-x: clip; }
+
+/* ---- Header ---- */
+.top {
+  position: absolute; inset-inline: 0; top: 0; z-index: 3;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 30px clamp(24px, 4vw, 60px); font-size: 15px;
+}
+.top nav { display: flex; gap: 30px; }
+.top a { position: relative; padding-block: 8px; }
+.top a::after {
+  content: ""; position: absolute; inset-inline: 0; bottom: 3px; height: 1px; background: var(--gold);
+  transform: scaleX(0); transform-origin: right; transition: transform 0.6s var(--ease);
+}
+.top a:hover::after, .top a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+
+/* ---- Opening ---- */
+.hero {
+  min-height: 100svh; padding: 90px 24px 130px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(30px, 5svh, 56px);
+  text-align: center;
+}
+.word {
+  position: relative; width: min(760px, 82vw, 82svh); aspect-ratio: 828 / 549; direction: ltr;
+  transform: translateY(var(--lift, 0)); opacity: var(--fade, 1);
+}
+/* Each line of the name rises from behind its own baseline. */
+.line { position: absolute; left: 0; width: 100%; overflow: hidden; }
+.line::before {
+  content: ""; position: absolute; left: 0; width: 100%; aspect-ratio: 828 / 549;
+  background: url("/logo-name.svg") center / 100% 100% no-repeat;
+}
+.line-1 { top: 0; height: 29.5%; }
+.line-1::before { top: 0; }
+.line-2 { top: 29.5%; height: 33%; }
+.line-2::before { top: -89.4%; }
+
+.foil {
+  position: absolute; inset: 0;
+  -webkit-mask: var(--shape) center / 100% 100% no-repeat; mask: var(--shape) center / 100% 100% no-repeat;
+  background: linear-gradient(105deg, #83652f 0%, #a5834a 28%, #bd9a5b 43%, #e9d3a0 50%, #bd9a5b 57%, #a5834a 72%, #83652f 100%);
+  background-size: 260% 100%;
+  background-position: calc(100% - var(--light, 0.2) * 100%) 0;
+  transition: background-position 0.9s var(--ease);
+}
+.riyadh { --shape: url("/logo-riyadh.svg"); }
+.accent { --shape: url("/logo-accent.svg"); }
+
+.tagline { font-size: clamp(27px, 3vw, 42px); }
+.rise { display: inline-block; overflow: hidden; vertical-align: bottom; white-space: pre; padding-block: 0.12em; }
+.rise > span { display: inline-block; }
+
+/* ---- Gold thread ---- */
+#thread { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; display: none; }
+#thread path { fill: none; stroke: var(--gold); stroke-width: 1.25; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+#thread path.opening { transition: stroke-dashoffset 1.2s var(--ease); }
+.moving #thread { display: block; }
+
+/* ---- Services ---- */
+.services { position: relative; z-index: 1; padding: 6svh clamp(34px, 8vw, 130px) 12svh; }
+.services ul { display: flex; flex-direction: column; }
+.service { min-height: 44svh; display: flex; align-items: center; font-size: clamp(46px, 9.2vw, 148px); letter-spacing: -0.015em; }
+html[lang="ar"] .service { letter-spacing: 0; font-size: clamp(38px, 7.4vw, 118px); }
+.service:nth-child(even) { justify-content: flex-end; text-align: end; }
+.moving .service > span {
+  opacity: calc(0.1 + 0.9 * var(--near, 0));
+  transform: translate3d(0, calc(var(--drift, 0) * -46px), 0);
+  will-change: transform, opacity;
 }
 
+/* ---- Contact ---- */
+.contact { position: relative; z-index: 1; display: flex; justify-content: center; padding: 150px 24px 44px; }
+.oval { position: relative; aspect-ratio: 579 / 832; width: min(88vw, 80svh * 0.69, 620px); }
+.oval svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.oval path { fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--q, 1)); }
+.oval path:nth-child(n + 3) { stroke-dashoffset: calc(1 - max(0, var(--q, 1) * 1.15 - 0.15)); }
+.jasmine { position: absolute; inset: 0; width: 100%; height: 100%; }
+.moving .jasmine { opacity: clamp(0, (var(--q, 0) - 0.8) * 6, 1); }
+.inside {
+  position: absolute; inset: 0 13% 8%; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: clamp(24px, 4svh, 44px); text-align: center;
+}
+.moving .inside { opacity: clamp(0, (var(--q, 0) - 0.3) * 3, 1); transform: translateY(calc(max(0, 0.65 - var(--q, 0)) * 34px)); }
+.inside h2 { font-size: clamp(32px, 4vw, 56px); text-wrap: balance; }
+.inside dt { font-size: 15px; color: var(--quiet); margin-bottom: 8px; }
+.inside dd { font-family: var(--font-jost), sans-serif; font-size: clamp(22px, 2.3vw, 30px); font-variant-numeric: lining-nums; }
+.inside dd a { display: inline-block; padding: 6px 2px; background: linear-gradient(var(--gold), var(--gold)) left bottom / 100% 1px no-repeat; transition: background-size 0.7s var(--ease), color 0.4s; }
+.inside dd a:hover { color: var(--gold-text); animation: redraw 0.9s var(--ease); }
+
+footer { position: relative; padding: 0 24px 28px; text-align: center; font-size: 14px; color: var(--quiet); }
+
+/* ---- The opening sequence ---- */
 @media (prefers-reduced-motion: no-preference) {
-  .oval ellipse { stroke-dasharray: 1.02; animation: draw 2.2s cubic-bezier(0.6, 0, 0.2, 1) both; }
-  .oval ellipse + ellipse { animation-delay: 0.25s; }
-  .arrive { animation: arrive 1.4s ease-out 1s both; }
+  .line::before { animation: up 1.5s var(--ease) 0.15s both; }
+  .line-2::before { animation-delay: 0.32s; }
+  .riyadh { animation: write 1.7s cubic-bezier(0.55, 0.1, 0.25, 1) 1.1s both, sheen 2.2s var(--ease) 2.5s both; }
+  .accent { animation: land 1s var(--ease) 2.35s both; }
+  .rise > span { animation: rise 1.2s var(--ease) calc(1.9s + var(--i) * 0.11s) both; }
+  .top { animation: appear 1.4s ease-out 2.3s both; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .foil, .top a::after, .inside dd a { transition: none; }
+  .inside dd a:hover { animation: none; }
 }
-@keyframes draw { from { stroke-dashoffset: 1.03; } to { stroke-dashoffset: 0; } }
-@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
+@keyframes up { from { transform: translateY(46%); } to { transform: none; } }
+@keyframes rise { from { transform: translateY(125%); } to { transform: none; } }
+@keyframes write { from { clip-path: inset(0 78% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes sheen { from { background-position: 100% 0; } to { background-position: calc(100% - var(--light, 0.2) * 100%) 0; } }
+@keyframes land { from { opacity: 0; transform: translate(5%, -11%); } to { opacity: 1; transform: none; } }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes redraw { from { background-size: 0 1px; } to { background-size: 100% 1px; } }
