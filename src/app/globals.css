@@ -1,76 +1,53 @@
 @import "tailwindcss";
 
 :root {
-  --ivory: #FAF7F2;
-  --champagne: #C9A96E;
-  --charcoal: #1C1C1E;
-  --rose: #D4A5A5;
-  --taupe: #8B7355;
-  --card: #F5F0E8;
-  --champagne-light: #E8D5B0;
+  --ink: #1c1c1e;
+  --quiet: #6b6b6e;
+  --hair: #e4e4e4;
+  --display: var(--font-cormorant), serif;
+  --text: var(--font-jost), sans-serif;
+  color-scheme: light;
 }
 
-* {
-  box-sizing: border-box;
-}
+html { scroll-behavior: smooth; }
 
-html {
-  scroll-behavior: smooth;
+html[lang="ar"] {
+  --display: var(--font-amiri), serif;
+  --text: var(--font-plex-arabic), sans-serif;
 }
 
 body {
-  background-color: var(--ivory);
-  color: var(--charcoal);
-  font-family: var(--font-jost), sans-serif;
-  font-weight: 300;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--text);
   -webkit-font-smoothing: antialiased;
 }
 
-.font-cormorant {
-  font-family: var(--font-cormorant), serif;
+a { text-underline-offset: 0.4em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-line: underline; }
+a:focus-visible { outline: 1px solid var(--ink); outline-offset: 6px; }
+
+.display { font-family: var(--display); font-weight: 400; line-height: 1.2; text-wrap: balance; }
+html[lang="ar"] .display { line-height: 1.6; }
+
+/* The language switch is written in the other page's script. */
+.other-script { font-family: var(--font-plex-arabic), sans-serif; }
+html[lang="ar"] .other-script { font-family: var(--font-jost), sans-serif; }
+
+/* The oval frame from the logo: two lines that draw themselves once. */
+.oval ellipse {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
 }
 
-.font-montserrat {
-  font-family: var(--font-montserrat), sans-serif;
+@media (prefers-reduced-motion: no-preference) {
+  .oval ellipse { stroke-dasharray: 1.02; animation: draw 2.2s cubic-bezier(0.6, 0, 0.2, 1) both; }
+  .oval ellipse + ellipse { animation-delay: 0.25s; }
+  .arrive { animation: arrive 1.4s ease-out 1s both; }
 }
-
-.font-jost {
-  font-family: var(--font-jost), sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
-
-/* Role-based type: display headings, small caps labels, body copy.
-   English uses the original faces; Arabic swaps in Amiri and IBM Plex Sans Arabic. */
-.f-display { font-family: var(--font-cormorant), serif; }
-.f-label   { font-family: var(--font-montserrat), sans-serif; font-weight: 200; }
-.f-body    { font-family: var(--font-jost), sans-serif; font-weight: 300; }
-/* The language-switch link is written in the other language's script. */
-.f-label-alt { font-family: var(--font-plex-arabic), sans-serif; font-weight: 400; }
-
-html[lang="ar"] body { font-family: var(--font-plex-arabic), sans-serif; }
-html[lang="ar"] .f-display { font-family: var(--font-amiri), serif; font-style: normal; }
-html[lang="ar"] .f-display em,
-html[lang="ar"] em.f-display,
-html[lang="ar"] .f-display .italic { font-style: normal; }
-html[lang="ar"] .f-body { font-family: var(--font-plex-arabic), sans-serif; font-weight: 300; line-height: 2.1; }
-/* Arabic letters must join, so no letter-spacing; tiny hairline labels become readable sizes. */
-html[lang="ar"] .f-label {
-  font-family: var(--font-plex-arabic), sans-serif;
-  font-weight: 400;
-  letter-spacing: 0 !important;
-  text-transform: none;
-  font-size: max(1em, 12px) !important;
-}
-html[lang="ar"] .f-label-alt { font-family: var(--font-montserrat), sans-serif; font-weight: 300; }
-html[lang="ar"] .f-display,
-html[lang="ar"] .f-body { letter-spacing: 0 !important; }
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 4px;
-}
-::-webkit-scrollbar-track {
-  background: var(--ivory);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--champagne);
-}
+@keyframes draw { from { stroke-dashoffset: 1.03; } to { stroke-dashoffset: 0; } }
+@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }

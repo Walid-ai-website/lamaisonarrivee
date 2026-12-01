@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { languages: { en: "/" } },
   openGraph: {
     title: "لا ميزون أريفيه",
-    description: t.hero.line1 + " " + t.hero.line2 + ".",
+    description: t.hero.line,
     type: "website",
     locale: "ar_SA",
   },
