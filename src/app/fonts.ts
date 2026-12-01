@@ -4,7 +4,7 @@ import { Cormorant_Garamond, Jost, Amiri, IBM_Plex_Sans_Arabic } from "next/font
 // globals.css was silently dropped from the build, so no custom font loaded.)
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["500", "600"],
   variable: "--font-cormorant",
   display: "swap",
 });

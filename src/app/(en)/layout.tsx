@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { languages: { ar: "/ar" } },
   openGraph: {
     title: "La Maison Arrivée",
-    description: t.hero.line,
+    description: t.hero.what + ". " + t.hero.line + ".",
     type: "website",
     locale: "en",
   },
